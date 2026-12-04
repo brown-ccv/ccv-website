@@ -170,7 +170,7 @@
     },
     {
       "serviceName": "Campus File Storage Non-Replicated / Research Services",
-      "documentation": "https://ithelp.brown.edu/kb/campus-file-storage",
+      "documentation": "https://docs.ccv.brown.edu/storage-and-transfer/campus-file-storage/overview",
       "storage_threshold": {
         "name": "storage_threshold",
         "value": "2 TB +",
@@ -254,7 +254,7 @@
     },
     {
       "serviceName": "Campus File Storage Replicated / Research Services",
-      "documentation": "https://ithelp.brown.edu/kb/campus-file-storage",
+      "documentation": "https://docs.ccv.brown.edu/storage-and-transfer/campus-file-storage/overview",
       "storage_threshold": {
         "name": "storage_threshold",
         "value": "1 TB +",
