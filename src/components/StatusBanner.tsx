@@ -22,7 +22,7 @@ export function StatusBanner({ children, isOperational }: StatusBannerProps) {
       <Button
         size="icon"
         aria-label="Dismiss banner"
-        className="hover:bg-white hover:text-keppel-800"
+        className="bg-black/50 hover:bg-white/70 hover:text-black"
         onClick={() => setIsOpen(false)}
       >
         <FaTimes />
