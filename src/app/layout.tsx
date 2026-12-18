@@ -9,6 +9,19 @@ import { ConditionalStatusBanner } from "@/components/ConditionalStatusBanner"
 import { GoogleAnalytics } from "@next/third-parties/google"
 import Link from "next/link"
 
+// Only import server actions when not in static export mode
+let getCachedOpenIssues: () => Promise<any[]>
+
+if (!process.env.NEXT_PUBLIC_STATIC_EXPORT) {
+  const { getOpenIssues } = require("@/lib/get-open-issues")
+  const { unstable_cache } = require("next/cache")
+  getCachedOpenIssues = unstable_cache(getOpenIssues, ["open-issues"], {
+    revalidate: 60,
+  })
+} else {
+  getCachedOpenIssues = async () => []
+}
+
 const inter = Inter({ subsets: ["latin"] })
 const sourceSans = Source_Sans_3({
   subsets: ["latin"],
@@ -40,6 +53,14 @@ export default async function RootLayoutWrapper({
 }: {
   children: ReactNode
 }) {
+  // Fetch issues (function is already conditional based on static export)
+  let issues = []
+  try {
+    issues = await getCachedOpenIssues()
+  } catch (error) {
+    console.error("Failed to fetch GitHub issues:", error)
+  }
+
   return (
     <html
       lang="en"
@@ -56,7 +77,7 @@ export default async function RootLayoutWrapper({
         >
           Skip to main content
         </Link>
-        <ConditionalStatusBanner />
+        <ConditionalStatusBanner issues={issues} />
         <BrownBanner />
         <Navbar />
         <main id="main-content">{children}</main>
