@@ -8,9 +8,7 @@ import { ButtonLink } from "@/components/button/ButtonLink"
 import type { GitHubIssue } from "@/types/api-types"
 
 function useGetIssues(revalidateIntervalMs = 120 * 1000) {
-  const [issues, setIssues] = React.useState<undefined | GitHubIssue[]>(
-    undefined
-  )
+  const [issues, setIssues] = React.useState<GitHubIssue[]>([])
 
   const updateIssues = React.useCallback(async () => {
     const response = await fetch("/api/status")
@@ -37,7 +35,7 @@ export function ConditionalStatusBanner() {
   const issues = useGetIssues()
 
   // Only show on home page
-  if (pathname !== "/" || issues === undefined) {
+  if (pathname !== "/") {
     return null
   }
 
