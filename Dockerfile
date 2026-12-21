@@ -1,6 +1,6 @@
 # syntax=docker.io/docker/dockerfile:1
 
-FROM node:26.6-alpine AS base
+FROM node:26.15.1-slim AS base
 
 # Install dependencies only when needed
 FROM base AS deps
