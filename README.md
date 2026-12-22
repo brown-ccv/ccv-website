@@ -286,14 +286,13 @@ Redeploy if needed using the GitHub Actions workflow.
 
 GitHub repository secrets (used by workflows):
 
-| Secret                            | Used by                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------ |
-| `GCP_SA_KEY`                      | Every workflow that talks to GCP (deploys, search index, pa11y)          |
-| `MEILISEARCH_HOST`                | Builds, search indexing, pa11y                                           |
-| `MEILISEARCH_MASTER_KEY`          | Search indexing; `MEILI_MASTER_KEY` on the Meilisearch Cloud Run service |
-| `MEILISEARCH_SEARCH_KEY`          | Builds, passed as `NEXT_PUBLIC_MEILISEARCH_SEARCH_KEY`                   |
-| `MEILISEARCH_SEARCH_KEY_UID`      | Not read by workflows; needed to delete the search key when rotating it  |
-| `CCV_WEBSITE_STATUS_GITHUB_TOKEN` | `pa11y.yaml`, to post the accessibility report comment on PRs            |
+| Secret                       | Used by                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `GCP_SA_KEY`                 | Every workflow that talks to GCP (deploys, search index, pa11y)          |
+| `MEILISEARCH_HOST`           | Builds, search indexing, pa11y                                           |
+| `MEILISEARCH_MASTER_KEY`     | Search indexing; `MEILI_MASTER_KEY` on the Meilisearch Cloud Run service |
+| `MEILISEARCH_SEARCH_KEY`     | Builds, passed as `NEXT_PUBLIC_MEILISEARCH_SEARCH_KEY`                   |
+| `MEILISEARCH_SEARCH_KEY_UID` | Not read by workflows; needed to delete the search key when rotating it  |
 
 Google Cloud Secret Manager (project `ccv-website-next`):
 
@@ -371,16 +370,6 @@ This is a JSON key for the `github-actions` service account.
 5. Back on the **Keys** tab, delete the older keys (compare the creation dates)
    with the trash icon.
 6. Delete the downloaded key file from your computer.
-
-### `CCV_WEBSITE_STATUS_GITHUB_TOKEN`
-
-A GitHub personal access token used only to post pa11y comments on PRs.
-
-1. Signed in as the account that owns the token, go to **Settings → Developer
-   settings → Personal access tokens** and regenerate it (a fine-grained token
-   scoped to this repository needs **Pull requests: Read and write**).
-2. Update the GitHub secret `CCV_WEBSITE_STATUS_GITHUB_TOKEN`.
-3. Push to a PR and confirm the pa11y comment updates.
 
 ### `myGithubToken` (Secret Manager)
 
